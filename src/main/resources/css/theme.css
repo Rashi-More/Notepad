@@ -1,0 +1,281 @@
+/* Design System & Variables for Pastel Notepad */
+
+.root {
+    /* Light Mode Palette (Default) */
+    -bg-color: #8EDFE6;          /* Pastel Cyan */
+    -title-bg: #F46AB8;          /* Pastel Pink */
+    -outline-color: #8B5CF6;      /* Purple border */
+    -text-color: #2D3748;         /* Dark Gray text */
+    -editor-bg: #FFFFFF;
+    -editor-text: #2D3748;
+    -drawer-bg: #D1FAE5;          /* Pastel mint for drawer */
+    -btn-hover-bg: #A7F3D0;
+    -btn-bg: #FFFFFF;
+    -shadow-color: rgba(139, 92, 246, 0.25);
+    
+    /* Fonts */
+    -font-family-mono: 'JetBrains Mono', 'Courier New', monospace;
+    
+    -fx-font-family: 'Segoe UI', system-ui, sans-serif;
+    -fx-font-size: 14px;
+}
+
+.root.dark-theme {
+    /* Dark Mode Palette */
+    -bg-color: #1A3038;          /* Dark Pastel Cyan */
+    -title-bg: #6E2D53;          /* Dark Pastel Pink */
+    -outline-color: #5B3BB5;      /* Darker Purple */
+    -text-color: #E2E8F0;         /* Light Gray text */
+    -editor-bg: #15191C;
+    -editor-text: #E2E8F0;
+    -drawer-bg: #1D2A2B;
+    -btn-hover-bg: #374151;
+    -btn-bg: #22252A;
+    -shadow-color: rgba(0, 0, 0, 0.4);
+}
+
+/* Base Window Pane */
+.window-pane {
+    -fx-background-color: -bg-color;
+    -fx-border-color: -outline-color;
+    -fx-border-width: 3px;
+    -fx-border-radius: 16px;
+    -fx-background-radius: 16px;
+    -fx-padding: 0;
+    -fx-effect: dropshadow(three-pass-box, -shadow-color, 15, 0.4, 0, 6);
+}
+
+/* Custom Title Bar */
+.title-bar {
+    -fx-background-color: -title-bg;
+    -fx-background-radius: 13px 13px 0px 0px;
+    -fx-border-radius: 13px 13px 0px 0px;
+    -fx-border-color: transparent transparent -outline-color transparent;
+    -fx-border-width: 0px 0px 3px 0px;
+    -fx-padding: 10px 15px;
+    -fx-alignment: center-left;
+}
+
+.title-bar .title-text {
+    -fx-fill: -text-color;
+    -fx-font-weight: bold;
+    -fx-font-size: 15px;
+}
+
+.title-bar .app-logo {
+    -fx-font-size: 18px;
+    -fx-margin-right: 8px;
+}
+
+/* Title bar control buttons */
+.title-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: -text-color;
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+    -fx-min-width: 24px;
+    -fx-min-height: 24px;
+    -fx-max-width: 24px;
+    -fx-max-height: 24px;
+    -fx-background-radius: 12px;
+    -fx-alignment: center;
+    -fx-cursor: hand;
+}
+
+.title-btn-close:hover {
+    -fx-background-color: #EF4444;
+    -fx-text-fill: #FFFFFF;
+}
+
+.title-btn-min:hover, .title-btn-max:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.3);
+}
+
+/* Search and Toolbar Row */
+.toolbar-row {
+    -fx-padding: 12px;
+    -fx-spacing: 10px;
+    -fx-alignment: center-left;
+    -fx-background-color: transparent;
+}
+
+.search-field {
+    -fx-background-color: -editor-bg;
+    -fx-text-fill: -editor-text;
+    -fx-prompt-text-fill: #9CA3AF;
+    -fx-border-color: -outline-color;
+    -fx-border-width: 2px;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-padding: 6px 12px;
+    -fx-font-size: 13px;
+}
+
+.search-field:focused {
+    -fx-border-color: #F46AB8;
+    -fx-effect: dropshadow(three-pass-box, rgba(244, 106, 184, 0.4), 6, 0.3, 0, 0);
+}
+
+/* Cute Buttons */
+.cute-btn {
+    -fx-background-color: -btn-bg;
+    -fx-text-fill: -text-color;
+    -fx-border-color: -outline-color;
+    -fx-border-width: 2px;
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+    -fx-padding: 6px 14px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 3, 0, 0, 1);
+}
+
+.cute-btn:hover {
+    -fx-background-color: -btn-hover-bg;
+    -fx-border-color: -outline-color;
+    -fx-scale-x: 1.05;
+    -fx-scale-y: 1.05;
+}
+
+.cute-btn:pressed {
+    -fx-scale-x: 0.95;
+    -fx-scale-y: 0.95;
+}
+
+/* Editor Section */
+.editor-container {
+    -fx-background-color: -editor-bg;
+    -fx-border-color: -outline-color;
+    -fx-border-width: 3px;
+    -fx-border-radius: 12px;
+    -fx-background-radius: 12px;
+    -fx-padding: 2px;
+}
+
+.text-area {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
+.text-area .content {
+    -fx-background-color: -editor-bg;
+    -fx-background-radius: 10px;
+    -fx-text-fill: -editor-text;
+    -fx-font-family: -font-family-mono;
+    -fx-font-size: 14px;
+    -fx-padding: 8px;
+}
+
+.text-area .viewport {
+    -fx-background-color: transparent;
+}
+
+/* Line Number Gutter */
+.line-gutter {
+    -fx-background-color: -bg-color;
+    -fx-border-color: transparent -outline-color transparent transparent;
+    -fx-border-width: 0 2px 0 0;
+    -fx-padding: 10px 8px 10px 8px;
+    -fx-alignment: top-right;
+}
+
+.line-gutter-text {
+    -fx-font-family: -font-family-mono;
+    -fx-font-size: 14px;
+    -fx-fill: -outline-color;
+    -fx-opacity: 0.7;
+    -fx-text-alignment: right;
+}
+
+/* Sliding Drawer */
+.file-drawer {
+    -fx-background-color: -drawer-bg;
+    -fx-border-color: transparent -outline-color transparent transparent;
+    -fx-border-width: 0 3px 0 0;
+    -fx-padding: 15px;
+    -fx-spacing: 12px;
+}
+
+.file-list-view {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-border-color: -outline-color;
+    -fx-border-width: 2px;
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+    -fx-padding: 5px;
+}
+
+.file-list-view .list-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: -text-color;
+    -fx-padding: 8px 12px;
+    -fx-background-radius: 6px;
+    -fx-font-weight: bold;
+}
+
+.file-list-view .list-cell:filled:hover {
+    -fx-background-color: -btn-hover-bg;
+    -fx-cursor: hand;
+}
+
+.file-list-view .list-cell:filled:selected {
+    -fx-background-color: -title-bg;
+    -fx-text-fill: #FFFFFF;
+}
+
+/* Status Bar */
+.status-bar {
+    -fx-background-color: -title-bg;
+    -fx-background-radius: 0 0 13px 13px;
+    -fx-border-radius: 0 0 13px 13px;
+    -fx-border-color: -outline-color transparent transparent transparent;
+    -fx-border-width: 3px 0 0 0;
+    -fx-padding: 8px 15px;
+    -fx-alignment: center-left;
+    -fx-spacing: 20px;
+}
+
+.status-text {
+    -fx-fill: -text-color;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+/* Scrollbars styling for a cute custom look */
+.scroll-bar:vertical, .scroll-bar:horizontal {
+    -fx-background-color: transparent;
+}
+
+.scroll-bar .thumb {
+    -fx-background-color: -outline-color;
+    -fx-background-radius: 4px;
+}
+
+.scroll-bar .thumb:hover {
+    -fx-background-color: -title-bg;
+}
+
+.scroll-bar .track {
+    -fx-background-color: rgba(0, 0, 0, 0.05);
+    -fx-background-radius: 4px;
+}
+
+/* Find and Replace Dialog / Overlay */
+.overlay-dialog {
+    -fx-background-color: -bg-color;
+    -fx-border-color: -outline-color;
+    -fx-border-width: 3px;
+    -fx-border-radius: 12px;
+    -fx-background-radius: 12px;
+    -fx-padding: 15px;
+    -fx-spacing: 10px;
+    -fx-effect: dropshadow(three-pass-box, -shadow-color, 10, 0.3, 0, 4);
+}
+
+.dialog-header {
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+    -fx-text-fill: -text-color;
+}
